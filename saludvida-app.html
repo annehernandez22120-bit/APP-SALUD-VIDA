@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SaludVida Digital — Portal de Citas</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Raleway:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a5fad;
+  --blue-dk:#0d3d7c;
+  --blue-lt:#d6e8ff;
+  --blue-mid:#2a7ed3;
+  --green:#7dc242;
+  --green-dk:#5a9a28;
+  --green-lt:#eaf7d6;
+  --white:#ffffff;
+  --bg:#f0f6ff;
+  --ink:#0d1f3c;
+  --ink2:#1e3a5f;
+  --muted:#5a7a9a;
+  --border:#c8ddf5;
+  --danger:#e03535;
+  --danger-lt:#ffeaea;
+  --warn:#f09800;
+  --r:14px;
+}
+html{font-family:'Montserrat',sans-serif;font-size:16px;background:var(--bg);color:var(--ink)}
+body{min-height:100vh;overflow-x:hidden}
+
+/* ═══ SCREEN SYSTEM ═══ */
+.screen{display:none;min-height:100vh;animation:fadeIn .35s ease}
+.screen.active{display:flex;flex-direction:column}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ═══ GEAR BACKGROUND ═══ */
+.gear-bg{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+}
+.gear{
+  position:absolute;opacity:0.07;
+}
+.gear svg{display:block;}
+.gear-1{top:-60px;right:-60px;width:280px;height:280px;animation:rotar 80s linear infinite;}
+.gear-2{bottom:-80px;left:-80px;width:320px;height:320px;animation:rotar 100s linear infinite reverse;}
+.gear-3{top:40%;left:-40px;width:160px;height:160px;animation:rotar 60s linear infinite;}
+.gear-4{top:15%;right:10%;width:120px;height:120px;animation:rotar 50s linear infinite reverse;}
+.gear-5{bottom:10%;right:-30px;width:200px;height:200px;animation:rotar 90s linear infinite;}
+@keyframes rotar{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ═══ TOPBAR ═══ */
+.topbar{
+  background:var(--white);border-bottom:2px solid var(--border);
+  padding:0 18px;height:60px;display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(26,95,173,.1);
+}
+.topbar-logo{display:flex;align-items:center;gap:10px}
+.topbar-logo-img{
+  width:42px;height:42px;border-radius:50%;overflow:hidden;
+  background:var(--blue-dk);border:2px solid var(--blue);
+  display:grid;place-items:center;
+}
+.topbar-logo-img img{width:100%;height:100%;object-fit:cover;}
+.topbar-brand{font-size:15px;font-weight:800;color:var(--blue);line-height:1.1}
+.topbar-brand span{color:var(--green);font-weight:900}
+.topbar-back{
+  display:flex;align-items:center;gap:6px;border:none;background:none;
+  color:var(--muted);font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;padding:6px 10px;border-radius:8px;transition:.2s;
+}
+.topbar-back:hover{background:var(--bg);color:var(--blue)}
+
+/* ═══ LOGO RUEDA ═══ */
+.logo-rueda{
+  width:130px;height:130px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(255,255,255,0.18),rgba(255,255,255,0.08));
+  border:3px solid rgba(255,255,255,0.35);
+  display:grid;place-items:center;margin:0 auto 28px;
+  box-shadow:0 0 0 8px rgba(255,255,255,0.08), 0 0 0 16px rgba(255,255,255,0.04);
+  animation:pulsoLogo 4s ease-in-out infinite;
+  position:relative;overflow:hidden;
+}
+.logo-rueda img{width:110px;height:110px;object-fit:contain;border-radius:50%;}
+@keyframes pulsoLogo{
+  0%,100%{box-shadow:0 0 0 8px rgba(255,255,255,0.08),0 0 0 16px rgba(255,255,255,0.04)}
+  50%{box-shadow:0 0 0 12px rgba(255,255,255,0.12),0 0 0 24px rgba(255,255,255,0.06)}
+}
+
+/* ═══ LANDING ═══ */
+#s-landing{
+  background:linear-gradient(160deg,var(--blue-dk) 0%,var(--blue) 55%,#1a7fc4 100%);
+  flex-direction:column;justify-content:space-between;min-height:100vh;
+  position:relative;overflow:hidden;
+}
+.land-header{padding:26px 26px 0;display:flex;align-items:center;gap:14px;position:relative;z-index:2}
+.land-logo-img{
+  width:54px;height:54px;border-radius:50%;overflow:hidden;
+  border:2px solid rgba(255,255,255,0.4);background:rgba(255,255,255,0.1);
+}
+.land-logo-img img{width:100%;height:100%;object-fit:cover;}
+.land-logo-name{color:#fff;font-size:20px;font-weight:800;letter-spacing:-.3px;line-height:1.1}
+.land-logo-name span{color:var(--green);font-weight:900}
+.land-logo-sub{color:rgba(255,255,255,.55);font-size:11px;font-weight:500;display:block;margin-top:1px;letter-spacing:.5px}
+
+.land-hero{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:30px 26px;position:relative;z-index:2;text-align:center;
+}
+.land-tagline{
+  font-family:'Raleway',serif;font-size:30px;color:#fff;font-weight:700;
+  line-height:1.25;margin-bottom:14px;letter-spacing:-.3px;
+}
+.land-tagline em{font-style:italic;color:var(--green)}
+.land-sub{color:rgba(255,255,255,.7);font-size:14px;line-height:1.75;max-width:310px;margin:0 auto 36px}
+
+.land-feats{display:flex;gap:10px;margin-bottom:40px;flex-wrap:wrap;justify-content:center;}
+.feat-pill{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;padding:6px 14px;font-size:12px;color:rgba(255,255,255,.9);
+  display:flex;align-items:center;gap:6px;font-weight:500;backdrop-filter:blur(4px);
+}
+
+.land-btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px}
+.btn-primary{
+  padding:15px;background:#fff;color:var(--blue-dk);border:none;border-radius:13px;
+  font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800;cursor:pointer;
+  transition:.25s;width:100%;letter-spacing:-.2px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.2);
+}
+.btn-primary:hover{background:var(--green-lt);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.25)}
+.btn-outline{
+  padding:14px;background:transparent;color:#fff;
+  border:2px solid rgba(255,255,255,.45);border-radius:13px;
+  font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;cursor:pointer;
+  transition:.25s;width:100%;backdrop-filter:blur(4px);
+}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.8)}
+
+/* ═══ LAND FOOTER ═══ */
+.land-footer-full{
+  position:relative;z-index:2;
+  background:rgba(0,0,0,0.25);backdrop-filter:blur(8px);
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding:18px 22px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.lf-row{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:12px;font-weight:500}
+.lf-icon{
+  width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.12);
+  display:grid;place-items:center;font-size:14px;flex-shrink:0;
+}
+.lf-divider{border:none;border-top:1px solid rgba(255,255,255,.12);margin:4px 0;}
+.lf-copy{color:rgba(255,255,255,.4);font-size:11px;text-align:center;padding-top:6px;}
+
+/* ═══ FORMS con ruedas ═══ */
+.form-screen-inner{
+  flex:1;display:flex;flex-direction:column;position:relative;
+  background:linear-gradient(170deg,var(--blue-dk) 0%,var(--blue) 40%,var(--bg) 70%);
+}
+.form-page{
+  flex:1;display:flex;flex-direction:column;padding:28px 22px;
+  max-width:480px;width:100%;margin:0 auto;position:relative;z-index:2;
+}
+.form-card{
+  background:rgba(255,255,255,0.97);border-radius:20px;padding:28px 22px;
+  box-shadow:0 8px 40px rgba(13,61,124,.18);
+  border:1px solid rgba(255,255,255,0.8);
+}
+.form-title{font-family:'Raleway',sans-serif;font-size:26px;font-weight:700;color:var(--blue-dk);margin-bottom:4px}
+.form-sub{color:var(--muted);font-size:13px;margin-bottom:24px;font-weight:500}
+.field{margin-bottom:16px}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:6px;letter-spacing:.3px;text-transform:uppercase;}
+input,select,textarea{
+  width:100%;padding:13px 14px;border:2px solid var(--border);
+  border-radius:10px;font-family:'Montserrat',sans-serif;font-size:14px;
+  color:var(--ink);background:var(--white);outline:none;transition:.2s;
+  appearance:none;font-weight:500;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,95,173,.12)}
+.btn-green{
+  width:100%;padding:14px;background:linear-gradient(135deg,var(--blue),var(--blue-mid));
+  color:#fff;border:none;border-radius:12px;font-family:'Montserrat',sans-serif;
+  font-size:15px;font-weight:800;cursor:pointer;transition:.25s;margin-top:4px;
+  box-shadow:0 4px 16px rgba(26,95,173,.35);
+}
+.btn-green:hover{background:linear-gradient(135deg,var(--blue-dk),var(--blue));transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,95,173,.45)}
+.btn-green:active{transform:scale(.98)}
+.link-btn{
+  background:none;border:none;color:var(--blue);font-size:13px;
+  font-family:'Montserrat',sans-serif;cursor:pointer;text-decoration:underline;
+  margin-top:14px;display:block;text-align:center;font-weight:600;
+}
+.msg{padding:11px 14px;border-radius:9px;font-size:13px;margin-top:14px;font-weight:500}
+.msg.err{background:var(--danger-lt);color:var(--danger);border:1px solid #ffbdad}
+.msg.ok {background:var(--green-lt);color:var(--green-dk);border:1px solid #c6efab}
+.msg.hide{display:none}
+
+/* ═══ MENU ═══ */
+.menu-header{
+  background:linear-gradient(135deg,var(--blue-dk) 0%,var(--blue) 100%);
+  padding:28px 22px 32px;color:#fff;position:relative;overflow:hidden;
+}
+.menu-header::after{
+  content:'';position:absolute;right:-40px;top:-40px;
+  width:180px;height:180px;border-radius:50%;
+  background:rgba(125,194,66,0.15);
+}
+.menu-greeting{font-size:12px;color:rgba(255,255,255,.65);margin-bottom:4px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+.menu-name{font-family:'Raleway',sans-serif;font-size:26px;font-weight:700;position:relative;z-index:1}
+.menu-id{font-size:13px;color:rgba(255,255,255,.6);margin-top:2px;font-weight:500}
+.menu-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  padding:22px;max-width:480px;width:100%;margin:0 auto;
+}
+.menu-card{
+  background:var(--white);border-radius:16px;padding:20px 16px;
+  border:2px solid var(--border);cursor:pointer;transition:.25s;
+  display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+}
+.menu-card:hover{box-shadow:0 6px 24px rgba(26,95,173,.15);transform:translateY(-2px);border-color:var(--blue)}
+.menu-card:active{transform:scale(.97)}
+.menu-icon{
+  width:46px;height:46px;border-radius:13px;
+  display:grid;place-items:center;font-size:22px;
+}
+.ic-blue{background:var(--blue-lt)}
+.ic-green{background:var(--green-lt)}
+.ic-warn{background:#fff8e6}
+.ic-purple{background:#f0e8ff}
+.ic-red{background:var(--danger-lt)}
+.ic-teal{background:#e0f7f5}
+.menu-label{font-size:14px;font-weight:700;color:var(--ink);line-height:1.3}
+.menu-desc{font-size:11px;color:var(--muted);margin-top:-4px;font-weight:500}
+.menu-logout{
+  margin:0 22px 24px;padding:12px;border:2px solid var(--border);
+  border-radius:12px;background:none;font-family:'Montserrat',sans-serif;
+  font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;
+  width:calc(100% - 44px);transition:.2s;max-width:436px;
+}
+.menu-logout:hover{color:var(--danger);border-color:var(--danger)}
+
+/* ═══ AGENDAR ═══ */
+.step-bar{display:flex;gap:6px;margin-bottom:24px;align-items:center}
+.step{width:28px;height:4px;border-radius:2px;background:var(--border);transition:.3s}
+.step.done{background:var(--green)}
+.step.active{background:var(--blue);opacity:.6}
+.step-label{font-size:12px;color:var(--muted);margin-left:6px;font-weight:600}
+
+/* ═══ CONFIRMACIÓN ═══ */
+.confirm-page{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 22px;text-align:center}
+.confirm-icon{
+  width:80px;height:80px;border-radius:50%;background:var(--green-lt);
+  display:grid;place-items:center;font-size:38px;margin:0 auto 20px;
+  animation:popIn .4s cubic-bezier(.34,1.56,.64,1);border:3px solid var(--green);
+}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+.confirm-title{font-family:'Raleway',sans-serif;font-size:26px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.confirm-sub{color:var(--muted);font-size:14px;margin-bottom:28px;line-height:1.6;font-weight:500}
+.confirm-card{
+  background:var(--white);border-radius:16px;border:2px solid var(--border);
+  padding:22px;width:100%;max-width:360px;text-align:left;margin-bottom:24px;
+  box-shadow:0 4px 16px rgba(26,95,173,.08);
+}
+.confirm-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.confirm-row:last-child{border-bottom:none}
+.confirm-icon-sm{font-size:18px;width:32px;text-align:center}
+.confirm-info label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.confirm-info strong{display:block;font-size:14px;color:var(--ink);font-weight:600}
+
+/* ═══ MIS CITAS ═══ */
+.tabs-row{
+  display:flex;gap:0;background:var(--border);border-radius:12px;
+  padding:3px;margin:16px 22px;
+}
+.ctab{
+  flex:1;padding:9px;border:none;background:none;border-radius:9px;
+  font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;
+  color:var(--muted);cursor:pointer;transition:.2s;
+}
+.ctab.active{background:var(--white);color:var(--blue);box-shadow:0 2px 8px rgba(26,95,173,.15)}
+.citas-list{padding:0 22px 24px;display:flex;flex-direction:column;gap:12px}
+.cita-item{
+  background:var(--white);border-radius:14px;border:2px solid var(--border);
+  padding:16px 18px;box-shadow:0 2px 8px rgba(26,95,173,.05);
+}
+.cita-item.proxima{border-left:4px solid var(--blue)}
+.cita-item.cancelada{border-left:4px solid var(--danger);opacity:.75}
+.cita-item.finalizada{border-left:4px solid var(--muted);opacity:.8}
+.cita-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.cita-esp{font-size:15px;font-weight:700;color:var(--ink)}
+.cita-badge{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.b-prox{background:var(--blue-lt);color:var(--blue-dk)}
+.b-canc{background:var(--danger-lt);color:var(--danger)}
+.b-fin{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+.cita-meta{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px;margin-bottom:12px;font-weight:500}
+.cita-btns{display:flex;gap:8px}
+.btn-sm{
+  padding:7px 14px;border-radius:8px;font-family:'Montserrat',sans-serif;
+  font-size:12px;font-weight:700;cursor:pointer;border:2px solid;transition:.2s;
+}
+.btn-repr{color:var(--blue);border-color:var(--blue-lt);background:var(--blue-lt)}
+.btn-canc{color:var(--danger);border-color:var(--danger-lt);background:var(--danger-lt)}
+.btn-repr:hover{background:#c2d9ff;border-color:#a0c2ee}
+.btn-canc:hover{background:#ffd2cc;border-color:#ffb3a8}
+.empty-state{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;font-weight:500}
+.empty-state .ei{font-size:36px;margin-bottom:8px}
+
+/* ═══ RECORDATORIOS ═══ */
+.notif-list{padding:16px 22px;display:flex;flex-direction:column;gap:12px}
+.notif-card{
+  background:var(--white);border-radius:14px;border:2px solid var(--border);
+  padding:16px 18px;display:flex;gap:14px;align-items:flex-start;
+  box-shadow:0 2px 8px rgba(26,95,173,.05);
+}
+.notif-icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:18px;flex-shrink:0;}
+.notif-content h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.notif-content p{font-size:13px;color:var(--muted);line-height:1.5;font-weight:500}
+.notif-time{font-size:11px;color:var(--muted);margin-top:5px;font-weight:600}
+.rec-section-title{padding:18px 22px 6px;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.rec-tip{
+  margin:0 22px;background:linear-gradient(135deg,var(--green-lt),#d4f0b2);
+  border-radius:14px;padding:18px;display:flex;gap:12px;align-items:flex-start;
+  border:1px solid rgba(125,194,66,.3);
+}
+.rec-tip-icon{font-size:24px}
+.rec-tip h4{font-size:14px;font-weight:700;color:var(--green-dk);margin-bottom:4px}
+.rec-tip p{font-size:13px;color:#3d6d10;line-height:1.5;font-weight:500}
+
+/* ═══ PQRS ═══ */
+.pqrs-page{flex:1;padding:22px;max-width:480px;width:100%;margin:0 auto}
+.pqrs-types{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.pqrs-type{
+  padding:14px;border-radius:12px;border:2px solid var(--border);
+  text-align:center;cursor:pointer;transition:.2s;background:var(--white);
+}
+.pqrs-type.selected{border-color:var(--blue);background:var(--blue-lt)}
+.pqrs-type .pt-icon{font-size:22px;margin-bottom:6px}
+.pqrs-type .pt-lbl{font-size:13px;font-weight:700;color:var(--ink)}
+textarea{resize:vertical;min-height:100px}
+.radicado{
+  background:var(--green-lt);border-radius:12px;padding:16px;
+  text-align:center;margin-top:16px;display:none;border:1px solid rgba(125,194,66,.4);
+}
+.radicado strong{color:var(--green-dk);font-size:16px;display:block;margin-bottom:4px}
+.radicado p{color:#3d6d10;font-size:13px;font-weight:500}
+
+/* ═══ HISTORIAL ═══ */
+.hist-list{padding:16px 22px;display:flex;flex-direction:column;gap:14px}
+.hist-item{background:var(--white);border-radius:14px;border:2px solid var(--border);padding:18px;box-shadow:0 2px 8px rgba(26,95,173,.05)}
+.hist-item .hi-top{display:flex;justify-content:space-between;margin-bottom:8px}
+.hist-item .hi-esp{font-size:15px;font-weight:700;color:var(--ink)}
+.hist-item .hi-date{font-size:12px;color:var(--muted);font-weight:600}
+.hist-item .hi-med{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:500}
+.hist-item .hi-diag{background:var(--bg);border-radius:8px;padding:10px;font-size:13px;color:var(--ink2);line-height:1.5;font-weight:500}
+.hist-item .hi-diag strong{color:var(--blue-dk)}
+
+/* ═══ RECUPERAR ═══ */
+.recover-page{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 22px;position:relative;z-index:2}
+.recover-icon{font-size:48px;margin-bottom:16px}
+.recover-form{width:100%;max-width:380px}
+
+/* ═══ FOOTER COMPLETO ═══ */
+.app-footer{
+  background:var(--blue-dk);color:rgba(255,255,255,.75);
+  padding:22px;display:flex;flex-direction:column;gap:12px;
+  border-top:3px solid var(--green);
+}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.footer-item{display:flex;align-items:flex-start;gap:10px}
+.footer-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:rgba(125,194,66,.2);
+  display:grid;place-items:center;font-size:15px;flex-shrink:0;margin-top:2px;
+}
+.footer-label{font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.5px;display:block}
+.footer-val{font-size:12px;color:rgba(255,255,255,.85);font-weight:500;line-height:1.4}
+.footer-copy{border-top:1px solid rgba(255,255,255,.12);padding-top:12px;text-align:center;font-size:11px;color:rgba(255,255,255,.35);}
+
+/* ═══ MODAL ═══ */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(13,31,60,.6);z-index:200;
+  display:none;align-items:flex-end;justify-content:center;
+  animation:fadeIn .2s;backdrop-filter:blur(3px);
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:var(--white);border-radius:22px 22px 0 0;
+  padding:28px 22px 40px;width:100%;max-width:480px;
+  animation:slideUp .3s cubic-bezier(.34,1.2,.64,1);
+  border-top:3px solid var(--blue);
+}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+.modal-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 20px}
+.modal-title{font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;margin-bottom:16px;color:var(--blue-dk)}
+.modal-btns{display:flex;gap:10px;margin-top:16px}
+.btn-modal-ok{flex:1;padding:12px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+.btn-modal-cancel{flex:1;padding:12px;background:var(--bg);color:var(--ink2);border:2px solid var(--border);border-radius:10px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+
+@media(min-width:480px){
+  .land-hero{padding:50px 40px}
+  .menu-grid{padding:24px}
+}
+
+/* ═══ RUEDA SVG INLINE ═══ */
+.gear-svg{fill:var(--white)}
+</style>
+</head>
+<body>
+
+<!-- SVG RUEDA REUTILIZABLE (template) -->
+<svg style="display:none" id="gear-tpl">
+  <symbol id="gear-shape" viewBox="0 0 100 100">
+    <path d="M43.3,5.8l-1.5,8.7c-2.8,0.6-5.5,1.6-8,2.9L27,12.2l-9.8,9.8l5.2,6.8c-1.3,2.5-2.3,5.2-2.9,8l-8.7,1.5v13.8l8.7,1.5c0.6,2.8,1.6,5.5,2.9,8l-5.2,6.8l9.8,9.8l6.8-5.2c2.5,1.3,5.2,2.3,8,2.9l1.5,8.7h13.8l1.5-8.7c2.8-0.6,5.5-1.6,8-2.9l6.8,5.2l9.8-9.8l-5.2-6.8c1.3-2.5,2.3-5.2,2.9-8l8.7-1.5V43.3l-8.7-1.5c-0.6-2.8-1.6-5.5-2.9-8l5.2-6.8l-9.8-9.8l-6.8,5.2c-2.5-1.3-5.2-2.3-8-2.9L57.1,5.8H43.3z M50,32c9.9,0,18,8.1,18,18s-8.1,18-18,18s-18-8.1-18-18S40.1,32,50,32z"/>
+  </symbol>
+</svg>
+
+<!-- ═══════════ LANDING ═══════════ -->
+<div class="screen active" id="s-landing">
+  <div class="gear-bg">
+    <div class="gear gear-1"><svg viewBox="0 0 100 100" class="gear-svg" style="width:280px;height:280px"><use href="#gear-shape"/></svg></div>
+    <div class="gear gear-2"><svg viewBox="0 0 100 100" class="gear-svg" style="width:320px;height:320px"><use href="#gear-shape"/></svg></div>
+    <div class="gear gear-3"><svg viewBox="0 0 100 100" class="gear-svg" style="width:160px;height:160px"><use href="#gear-shape"/></svg></div>
+    <div class="gear gear-4"><svg viewBox="0 0 100 100" class="gear-svg" style="width:120px;height:120px"><use href="#gear-shape"/></svg></div>
+    <div class="gear gear-5"><svg viewBox="0 0 100 100" class="gear-svg" style="width:200px;height:200px"><use href="#gear-shape"/></svg></div>
+  </div>
+  <div class="land-header">
+    <div class="land-logo-img">
+      <img src="logosinfondo.jpeg" alt="SaludVida Digital" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=color:#fff;font-size:22px;font-weight:900>S</span>'"/>
+    </div>
+    <div>
+      <div class="land-logo-name">Salud<span>Vida</span></div>
+      <span class="land-logo-sub">DIGITAL · CUIDAMOS TU SALUD</span>
+    </div>
+  </div>
+  <div class="land-hero">
+    <div class="logo-rueda">
+      <img src="" alt="SaludVida Digital"
+        onerror="this.outerHTML='<div style=font-size:52px>⚕️</div>'"/>
+    </div>
+    <h1 class="land-tagline">Gestiona tus citas<br><em>de forma rápida</em><br>y segura</h1>
+    <p class="land-sub">Agenda, reprograma y consulta tus citas médicas desde cualquier lugar, en cualquier momento.</p>
+    <div class="land-feats">
+      <div class="feat-pill">📅 Citas 24/7</div>
+      <div class="feat-pill">🔔 Recordatorios</div>
+      <div class="feat-pill">👨‍⚕️ +500 especialistas</div>
+      <div class="feat-pill">🏙️ 12 ciudades</div>
+    </div>
+    <div class="land-btns">
+      <button class="btn-primary" onclick="go('s-login')">Iniciar sesión</button>
+      <button class="btn-outline" onclick="go('s-registro')">Registrarse</button>
+    </div>
+  </div>
+  <div class="land-footer-full">
+    <div class="lf-row"><div class="lf-icon">📍</div><span><strong style="color:rgba(255,255,255,.9)">Dirección:</strong> Carrera 10 Sur # 66 a 70, en la Glorieta Varsovia, Ibagué</span></div>
+    <div class="lf-row"><div class="lf-icon">📞</div><span><strong style="color:rgba(255,255,255,.9)">PBX:</strong> 3165010603</span></div>
+    <hr class="lf-divider"/>
+    <div class="lf-copy">© 2026 SaludVida Digital · Todos los derechos reservados</div>
+  </div>
+</div>
+
+<!-- ═══════════ LOGIN ═══════════ -->
+<div class="screen" id="s-login">
+  <div class="topbar">
+    <button class="topbar-back" onclick="go('s-landing')">← Volver</button>
+    <div class="topbar-logo">
+      <div class="topbar-logo-img"><img src="logosinfondo.png" alt="" onerror="this.parentNode.innerHTML='<span style=color:#fff;font-weight:900;font-size:14px>SV</span>'"/></div>
+      <div class="topbar-brand">Salud<span>Vida</span></div>
+    </div>
+    <div style="width:70px"></div>
+  </div>
+  <div class="form-screen-inner">
+    <div class="gear-bg" style="opacity:.5">
+      <div class="gear gear-1"><svg viewBox="0 0 100 100" class="gear-svg" style="width:280px;height:280px"><use href="#gear-shape"/></svg></div>
+      <div class="gear gear-2"><svg viewBox="0 0 100 100" class="gear-svg" style="width:320px;height:320px"><use href="#gear-shape"/></svg></div>
+      <div class="gear gear-4"><svg viewBox="0 0 100 100" class="gear-svg" style="width:140px;height:140px"><use href="#gear-shape"/></svg></div>
+    </div>
+    <div class="form-page" style="justify-content:center;padding-top:40px">
+      <div class="form-card">
+        <div class="form-title">Bienvenido</div>
+        <div class="form-sub">Ingresa con tu documento de identidad</div>
+        <div class="field">
+          <label>Número de documento</label>
+          <input type="text" id="l-doc" placeholder="Ej: 1020304050"/>
+        </div>
+        <div class="field">
+          <label>Contraseña</label>
+          <input type="password" id="l-pass" placeholder="Tu contraseña"/>
+        </div>
+        <button class="btn-green" onclick="doLogin()">Ingresar →</button>
+        <div class="msg hide" id="l-msg"></div>
+        <button class="link-btn" onclick="go('s-recover')">¿Olvidaste tu contraseña?</button>
+        <div style="margin-top:20px;background:var(--bg);border-radius:10px;padding:14px;font-size:12px;color:var(--muted);line-height:1.7">
+          <strong style="color:var(--ink);display:block;margin-bottom:4px">🧪 Usuarios de prueba:</strong>
+          Doc: <b>12345678</b> · Clave: <b>admin</b><br>
+          Doc: <b>87654321</b> · Clave: <b>1234</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ REGISTRO ═══════════ -->
+<div class="screen" id="s-registro">
+  <div class="topbar">
+    <button class="topbar-back" onclick="go('s-landing')">← Volver</button>
+    <div class="topbar-logo">
+      <div class="topbar-logo-img"><img src="logosinfondo.png" alt="" onerror="this.parentNode.innerHTML='<span style=color:#fff;font-weight:900;font-size:14px>SV</span>'"/></div>
+      <div class="topbar-brand">Salud<span>Vida</span></div>
+    </div>
+    <div style="width:70px"></div>
+  </div>
+  <div class="form-screen-inner">
+    <div class="gear-bg" style="opacity:.5">
+      <div class="gear gear-2"><svg viewBox="0 0 100 100" class="gear-svg" style="width:260px;height:260px"><use href="#gear-shape"/></svg></div>
+      <div class="gear gear-3"><svg viewBox="0 0 100 100" class="gear-svg" style="width:160px;height:160px"><use href="#gear-shape"/></svg></div>
+      <div class="gear gear-5"><svg viewBox="0 0 100 100" class="gear-svg" style="width:180px;height:180px"><use href="#gear-shape"/></svg></div>
+    </div>
+    <div class="form-page" style="padding-top:30px">
+      <div class="form-card">
+        <div class="form-title">Crear cuenta</div>
+        <div class="form-sub">Regístrate para acceder a todos los servicios</div>
+        <div class="field"><label>Nombres completos</label><input type="text" id="r-nombre" placeholder="Ej: María Fernanda Gómez"/></div>
+        <div class="field"><label>Número de documento</label><input type="text" id="r-doc" placeholder="Cédula o tarjeta de identidad"/></div>
+        <div class="field"><label>Correo electrónico</label><input type="email" id="r-email" placeholder="correo@ejemplo.com"/></div>
+        <div class="field"><label>Teléfono celular</label><input type="tel" id="r-tel" placeholder="300 000 0000"/></div>
+        <div class="field"><label>Contraseña</label><input type="password" id="r-pass" placeholder="Mínimo 4 caracteres"/></div>
+        <button class="btn-green" onclick="doRegistro()">Crear mi cuenta</button>
+        <div class="msg hide" id="r-msg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ RECUPERAR ═══════════ -->
+<div class="screen" id="s-recover">
+  <div class="topbar">
+    <button class="topbar-back" onclick="go('s-login')">← Volver</button>
+    <div class="topbar-logo">
+      <div class="topbar-logo-img"><img src="logosinfondo.png" alt="" onerror="this.parentNode.innerHTML='<span style=color:#fff;font-weight:900;font-size:14px>SV</span>'"/></div>
+      <div class="topbar-brand">Salud<span>Vida</span></div>
+    </div>
+    <div style="width:70px"></div>
+  </div>
+  <div class="form-screen-inner">
+    <div class="gear-bg" style="opacity:.4">
+      <div class="gear gear-1"><svg viewBox="0 0 100 100" class="gear-svg" style="width:200px;height:200px"><use href="#gear-shape"/></svg></div>
+      <div class="gear gear-3"><svg viewBox="0 0 100 100" class="gear-svg" style="width:150px;height:150px"><use href="#gear-shape"/></svg></div>
+    </div>
+    <div class="recover-page">
+      <div class="recover-icon">🔐</div>
+      <div class="recover-form">
+        <div class="form-card">
+          <div class="form-title" style="text-align:center">Recuperar contraseña</div>
+          <div class="form-sub" style="text-align:center;margin-bottom:24px">Te enviaremos un código a tu correo registrado</div>
+          <div class="field"><label>Número de documento</label><input type="text" id="rec-doc" placeholder="Tu número de cédula"/></div>
+          <div class="field"><label>Correo electrónico</label><input type="email" id="rec-email" placeholder="correo registrado"/></div>
+          <button class="btn-green" onclick="doRecover()">Enviar código de recuperación</button>
+          <div class="msg hide" id="rec-msg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MENÚ PRINCIPAL ═══════════ -->
+<div class="screen" id="s-menu">
+  <div class="menu-header">
+    <div class="menu-greeting">Bienvenido/a de nuevo 👋</div>
+    <div class="menu-name" id="menu-name">—</div>
+    <div class="menu-id" id="menu-doc">Doc: —</div>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card" onclick="go('s-agendar')">
+      <div class="menu-icon ic-blue">📅</div>
+      <div class="menu-label">Agendar cita</div>
+      <div class="menu-desc">Nueva cita médica</div>
+    </div>
+    <div class="menu-card" onclick="irMisCitas()">
+      <div class="menu-icon ic-green">📋</div>
+      <div class="menu-label">Mis citas</div>
+      <div class="menu-desc">Ver y gestionar</div>
+    </div>
+    <div class="menu-card" onclick="openReprogramar()">
+      <div class="menu-icon ic-warn">🔄</div>
+      <div class="menu-label">Reprogramar</div>
+      <div class="menu-desc">Cambiar fecha/hora</div>
+    </div>
+    <div class="menu-card" onclick="go('s-historial')">
+      <div class="menu-icon ic-purple">📂</div>
+      <div class="menu-label">Historial médico</div>
+      <div class="menu-desc">Consultas pasadas</div>
+    </div>
+    <div class="menu-card" onclick="go('s-recordatorios')">
+      <div class="menu-icon ic-teal">🔔</div>
+      <div class="menu-label">Recordatorios</div>
+      <div class="menu-desc">Alertas y avisos</div>
+    </div>
+    <div class="menu-card" onclick="go('s-pqrs')">
+      <div class="menu-icon ic-red">📝</div>
+      <div class="menu-label">PQRS</div>
+      <div class="menu-desc">Peticiones y quejas</div>
+    </div>
+  </div>
+  <button class="menu-logout" onclick="doLogout()">Cerrar sesión</button>
+  <div class="app-footer">
+    <div class="footer-grid">
+      <div class="footer-item">
+        <div class="footer-icon">📍</div>
+        <div><span class="footer-label">Dirección</span><span class="footer-val">Carrera 10 Sur # 66 a 70, Glorieta Varsovia</span></div>
+      </div>
+      <div class="footer-item">
+        <div class="footer-icon">📞</div>
+        <div><span class="footer-label">PBX</span><span class="footer-val">3165010603</span></div>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 SaludVida Digital · Cuidamos tu salud, mejoramos tu vida</div>
+  </div>
+</div>
+
+<!-- ═══════════ AGENDAR CITA ═══════════ -->
+<div class="screen" id="s-agendar">
+  <div class="topbar">
+    <button class="topbar-back" onclick="go('s-menu')">← Menú</button>
+    <div class="topbar-logo">
+      <div class="topbar-logo-img"><img src="logosinfondo.png" alt="" onerror="this.parentNode.innerHTML='<span style=color:#fff;font-weight:900;font-size:14px>SV</span>'"/></div>
+      <div class="topbar-brand">Agendar cita</div>
+    </div>
+    <div style="width:70px"></div>
+  </div>
+  <div class="form-page">
+    <div class="step-bar">
+      <div class="step active"></div><div class="step"></div><div class="step"></div>
+      <span class="step-label">Paso 1 de 3</span>
+    </div>
+    <div class="form-title">Nueva cita</div>
+    <div class="form-sub">Selecciona los datos de tu cita médica</div>
+    <div class="field">
+      <label>Especialidad médica</label>
+      <select id="ag-especialidad">
+        <option value="">— Seleccionar —</option>
+        <option>Medicina General</option><option>Cardiología</option>
+        <option>Dermatología</option><option>Ginecología</option>
+        <option>Ortopedia</option><option>Pediatría</option>
+        <option>Psicología</option><option>Oftalmología</option>
+        <option>Nutrición y Dietética</option><option>Neurología</option>
+        <option>Endocrinología</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Ciudad</label>
+      <select id="ag-ciudad">
+        <option value="">— Seleccionar —</option>
+        <option>Bogotá</option><option>Medellín</option><option>Cali</option>
+        <option>Barranquilla</option><option>Ibagué</option><option>Bucaramanga</option>
+        <option>Manizales</option><option>Pereira</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Fecha disponible</label>
+      <input type="date" id="ag-fecha"/>
+    </div>
+    <div class="field">
+      <label>Médico disponible</label>
+      <select id="ag-medico"><option value="">— Seleccionar especialidad primero —</option></select>
+    </div>
+    <div class="field">
+      <label>Hora</label>
+      <select id="ag-hora">
+        <option value="">— Seleccionar —</option>
+        <option>07:00 AM</option><option>07:30 AM</option>
+        <option>08:00 AM</option><option>08:30 AM</option>
+        <option>09:00 AM</option><option>09:30 AM</option>
+        <option>10:00 AM</option><option>10:30 AM</option>
+        <option>11:00 AM</option><option>11:30 AM</option>
+        <option>02:00 PM</option><option>02:30 PM</option>
+        <option>03:00 PM</option><option>03:30 PM</option>
+        <option>04:00 PM</option><option>04:30 PM</option>
+      </select>
+    </div>
+    <button class="btn-green" onclick="confirmarCita()">✅ Confirmar cita</button>
+    <div class="msg hide" id="ag-msg"></div>
+  </div>
+</div>
+
+<!-- ═══════════ CONFIRMACIÓN ═══════════ -->
+<div class="screen" id="s-confirmacion">
+  <div class="topbar">
+    <button class="topbar-back" onclick="go('s-menu')">← Inicio</button>
+    <div class="topbar-logo">
+      <div class="topbar-logo-img"><img src="logosinfondo.png" alt="" onerror="this.parentNode.innerHTML='<span style=color:#fff;font-weight:900;font-size:14px>SV</span>'"/></div>
+      <div class="topbar-brand">Salud<span>Vida</span></div>
+    </div>
+    <div style="width:70px"></div>
+  </div>
+  <div class="confirm-page">
+    <div class="confirm-icon">✅</div>
+    <div class="confirm-title">¡Cita agendada!</div>
+    <div class="confirm-sub">Tu cita fue registrada exitosamente.<br>Recibirás un recordatorio 24 horas antes.</div>
+    <div class="confirm-card" id="confirm-card"></div>
+    <button class="btn-green" style="max-width:340px;width:100%" onclick="go('s-menu')">Volver al inicio</button>
+    <button class="link-btn" onclick="irMisCitas()">Ver mis citas</button>
+  </div>
+</div>
+
+<!-- ═══════════ MIS CITAS ═══════════ -->
+<div class="screen" id="s-miscitas">
+  <div class="topbar">
+    <button class="topbar-back" onclick="go('s-menu')">← Menú</button>
+    <div class="topbar-logo">
+      <div class="topbar-logo-img"><img src="logosinfondo.png" alt="" onerror="this.parentNode.innerHTML='<span style=color:#fff;font-weight:900;font-size:14px>SV</span>'"/></div>
+      <div class="topbar-brand">Mis citas</div>
+    </div>
+    <div style="width:70px"></div>
+  </div>
+  <div class="tabs-row">
+    <button class="ctab active" onclick="filterCitas('proxima',this)">Próximas</button>
+    <button class="ctab" onclick="filterCitas('cancelada',this)">Canceladas</button>
+    <button class="ctab" onclick="filterCitas('finalizada',this)">Finalizadas</button>
+  </div>
+  <div class="citas-list" id="citas-list"></div>
+</div>
+
+<!-- ═══════════ HISTORIAL ═══════════ -->
+<div class="screen" id="s-historial">
+  <div class="topbar">
+    <button class="topbar-back" onclick="go('s-menu')">← Menú</button>
+    <div class="topbar-logo">
+      <div class="topbar-logo-img"><img src="logosinfondo.png" alt="" onerror="this.parentNode.innerHTML='<span style=color:#fff;font-weight:900;font-size:14px>SV</span>'"/></div>
+      <div class="topbar-brand">Historial</div>
+    </div>
+    <div style="width:70px"></div>
+  </div>
+  <div class="hist-list" id="hist-list"></div>
+</div>
+
+<!-- ═══════════ RECORDATORIOS ═══════════ -->
+<div class="screen" id="s-recordatorios">
+  <div class="topbar">
+    <button class="topbar-back" onclick="go('s-menu')">← Menú</button>
+    <div class="topbar-logo">
+      <div class="topbar-logo-img"><img src="logosinfondo.png" alt="" onerror="this.parentNode.innerHTML='<span style=color:#fff;font-weight:900;font-size:14px>SV</span>'"/></div>
+      <div class="topbar-brand">Recordatorios</div>
+    </div>
+    <div style="width:70px"></div>
+  </div>
+  <div class="rec-section-title">🔔 Alertas activas</div>
+  <div class="notif-list" id="notif-list"></div>
+  <div class="rec-section-title">💡 Recomendaciones médicas</div>
+  <div class="notif-list">
+    <div class="rec-tip">
+      <div class="rec-tip-icon">💧</div>
+      <div><h4>Hidratación diaria</h4><p>Recuerda tomar al menos 8 vasos de agua al día para mantener una buena salud.</p></div>
+    </div>
+    <div class="rec-tip" style="background:linear-gradient(135deg,var(--blue-lt),#c2d9ff);border-color:rgba(26,95,173,.2)">
+      <div class="rec-tip-icon">🚶</div>
+      <div><h4 style="color:var(--blue-dk)">Actividad física</h4><p style="color:var(--ink2)">30 minutos de caminata diaria reduce el riesgo cardiovascular significativamente.</p></div>
+    </div>
+    <div class="rec-tip" style="background:linear-gradient(135deg,#fffae6,#fef3c7);border-color:rgba(240,152,0,.2)">
+      <div class="rec-tip-icon">💊</div>
+      <div><h4 style="color:#78350f">Medicamentos</h4><p style="color:#92400e">Toma tus medicamentos siempre a la misma hora para mayor efectividad.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PQRS ═══════════ -->
+<div class="screen" id="s-pqrs">
+  <div class="topbar">
+    <button class="topbar-back" onclick="go('s-menu')">← Menú</button>
+    <div class="topbar-logo">
+      <div class="topbar-logo-img"><img src="logosinfondo.png" alt="" onerror="this.parentNode.innerHTML='<span style=color:#fff;font-weight:900;font-size:14px>SV</span>'"/></div>
+      <div class="topbar-brand">PQRS</div>
+    </div>
+    <div style="width:70px"></div>
+  </div>
+  <div class="pqrs-page">
+    <div class="form-sub" style="margin-bottom:16px">Selecciona el tipo de solicitud</div>
+    <div class="pqrs-types">
+      <div class="pqrs-type selected" onclick="selectPQRS(this,'Petición')"><div class="pt-icon">📩</div><div class="pt-lbl">Petición</div></div>
+      <div class="pqrs-type" onclick="selectPQRS(this,'Queja')"><div class="pt-icon">😤</div><div class="pt-lbl">Queja</div></div>
+      <div class="pqrs-type" onclick="selectPQRS(this,'Reclamo')"><div class="pt-icon">⚡</div><div class="pt-lbl">Reclamo</div></div>
+      <div class="pqrs-type" onclick="selectPQRS(this,'Sugerencia')"><div class="pt-icon">💡</div><div class="pt-lbl">Sugerencia</div></div>
+    </div>
+    <input type="hidden" id="pqrs-tipo" value="Petición"/>
+    <div class="field"><label>Asunto</label><input type="text" id="pqrs-asunto" placeholder="Describe brevemente tu solicitud"/></div>
+    <div class="field"><label>Descripción detallada</label><textarea id="pqrs-desc" placeholder="Escribe aquí los detalles..."></textarea></div>
+    <button class="btn-green" onclick="enviarPQRS()">Enviar solicitud</button>
+    <div class="radicado" id="pqrs-ok">
+      <strong>✅ Solicitud radicada</strong>
+      <p id="pqrs-rad-num">Número de radicado: —</p>
+      <p style="margin-top:4px;font-size:12px;color:#3d6d10">Tiempo de respuesta: 15 días hábiles</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MODAL ═══════════ -->
+<div class="modal-bg" id="modal-bg" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modal-title">Confirmar acción</div>
+    <p id="modal-body" style="font-size:14px;color:var(--muted);line-height:1.6;font-weight:500"></p>
+    <div id="modal-extra"></div>
+    <div class="modal-btns" style="margin-top:20px">
+      <button class="btn-modal-cancel" onclick="closeModalDirect()">Cancelar</button>
+      <button class="btn-modal-ok" id="modal-ok-btn">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ DATA ═══
+const MEDICOS = {
+  "Medicina General":["Dr. Camilo Vargas","Dra. Paola Ríos","Dr. Sebastián Mora"],
+  "Cardiología":["Dr. Andrés Morales","Dra. Viviana Cárdenas"],
+  "Dermatología":["Dra. Carolina Ríos","Dr. Julián Castro"],
+  "Ginecología":["Dra. Isabel Peña","Dra. Marcela Torres"],
+  "Ortopedia":["Dr. Fernando León","Dr. Gustavo Nieto"],
+  "Pediatría":["Dra. Luisa Herrera","Dr. Miguel Ángel Soto"],
+  "Psicología":["Psic. Andrea Díaz","Psic. Tomás Vergara"],
+  "Oftalmología":["Dr. Felipe Torres","Dra. Natalia Gómez"],
+  "Nutrición y Dietética":["Lic. Manuela Gómez","Lic. Diego Ramírez"],
+  "Neurología":["Dr. Hernán López","Dra. Patricia Silva"],
+  "Endocrinología":["Dra. Alejandra Ruiz"],
+};
+const SEDES = {
+  "Bogotá":["Sede Norte — Cra 15 #98-20","Sede Centro — Cll 26 #13-19","Sede Sur — Av. Boyacá #57-14"],
+  "Medellín":["Sede El Poblado — Cra 43A #7-50","Sede Laureles — Cll 33 #74-10"],
+  "Cali":["Sede Norte — Av. 6N #21-49","Sede Sur — Cra 100 #11-60"],
+  "Barranquilla":["Sede Centro — Cra 54 #68-10","Sede Norte — Cll 84 #46-12"],
+  "Ibagué":["Sede Centro — Cra 3 #10-32","Sede Norte — Cll 60 #4-15"],
+  "Bucaramanga":["Sede Cabecera — Cra 33 #48-26"],
+  "Manizales":["Sede Centro — Cra 23 #21-08"],
+  "Pereira":["Sede Centro — Cll 19 #6-22"],
+};
+
+const USUARIOS_DEMO=[
+  {doc:"12345678",nombre:"Carlos Rodríguez",email:"carlos@email.com",tel:"3001234567",pass:"admin"},
+  {doc:"87654321",nombre:"Ana Martínez",email:"ana@email.com",tel:"3109876543",pass:"1234"},
+];
+
+function getUsuarios(){return JSON.parse(localStorage.getItem('sv_usuarios')||'[]');}
+function getCitas(){return JSON.parse(localStorage.getItem('sv_citas')||'[]');}
+function getSesion(){return JSON.parse(localStorage.getItem('sv_sesion')||'null');}
+
+// init
+(function(){
+  if(!localStorage.getItem('sv_usuarios')) localStorage.setItem('sv_usuarios',JSON.stringify(USUARIOS_DEMO));
+  if(!localStorage.getItem('sv_citas')){
+    const hoy=new Date();
+    const f1=new Date(hoy); f1.setDate(f1.getDate()+7);
+    const f2=new Date(hoy); f2.setDate(f2.getDate()+15);
+    const f3=new Date(hoy); f3.setDate(f3.getDate()-30);
+    const f4=new Date(hoy); f4.setDate(f4.getDate()-10);
+    const demo=[
+      {id:uid(),pacDoc:"12345678",especialidad:"Cardiología",medico:"Dr. Andrés Morales",fecha:fmt(f1),hora:"09:30 AM",ciudad:"Ibagué",sede:"Sede Centro — Cra 3 #10-32",estado:"proxima"},
+      {id:uid(),pacDoc:"12345678",especialidad:"Medicina General",medico:"Dra. Paola Ríos",fecha:fmt(f2),hora:"11:00 AM",ciudad:"Ibagué",sede:"Sede Norte — Cll 60 #4-15",estado:"proxima"},
+      {id:uid(),pacDoc:"12345678",especialidad:"Oftalmología",medico:"Dr. Felipe Torres",fecha:fmt(f3),hora:"02:30 PM",ciudad:"Bogotá",sede:"Sede Norte — Cra 15 #98-20",estado:"finalizada"},
+      {id:uid(),pacDoc:"87654321",especialidad:"Dermatología",medico:"Dra. Carolina Ríos",fecha:fmt(f1),hora:"10:00 AM",ciudad:"Cali",sede:"Sede Norte — Av. 6N #21-49",estado:"proxima"},
+      {id:uid(),pacDoc:"87654321",especialidad:"Nutrición y Dietética",medico:"Lic. Manuela Gómez",fecha:fmt(f4),hora:"08:00 AM",ciudad:"Cali",sede:"Sede Sur — Cra 100 #11-60",estado:"cancelada"},
+    ];
+    localStorage.setItem('sv_citas',JSON.stringify(demo));
+  }
+})();
+
+function uid(){return 'C'+Date.now().toString(36).toUpperCase();}
+function fmt(d){return d.toISOString().split('T')[0];}
+function fmtDisplay(s){
+  const[y,m,d]=s.split('-');
+  const meses=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  return `${d} ${meses[parseInt(m)-1]} ${y}`;
+}
+
+// ═══ NAVEGACIÓN ═══
+let currentScreen='s-landing';
+function go(id){
+  document.getElementById(currentScreen).classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  currentScreen=id;
+  window.scrollTo(0,0);
+  if(id==='s-historial') renderHistorial();
+  if(id==='s-recordatorios') renderRecordatorios();
+  if(id==='s-menu'){
+    const s=getSesion();
+    if(s){
+      document.getElementById('menu-name').textContent=s.nombre;
+      document.getElementById('menu-doc').textContent='Doc: '+s.doc;
+    }
+  }
+}
+
+function irMisCitas(){
+  go('s-miscitas');
+  // reset tab
+  document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.ctab').classList.add('active');
+  citaFiltro='proxima';
+  renderCitas('proxima');
+}
+
+// ═══ AUTH ═══
+function showMsg(id,txt,tipo){
+  const el=document.getElementById(id);
+  el.textContent=txt; el.className='msg '+tipo;
+}
+function doLogin(){
+  const doc=document.getElementById('l-doc').value.trim();
+  const pass=document.getElementById('l-pass').value;
+  if(!doc||!pass){showMsg('l-msg','⚠️ Completa todos los campos','err');return;}
+  const users=getUsuarios();
+  const u=users.find(x=>x.doc===doc&&x.pass===pass);
+  if(!u){showMsg('l-msg','❌ Documento o contraseña incorrectos','err');return;}
+  localStorage.setItem('sv_sesion',JSON.stringify({doc:u.doc,nombre:u.nombre,email:u.email}));
+  showMsg('l-msg','✅ ¡Bienvenido '+u.nombre.split(' ')[0]+'!','ok');
+  setTimeout(()=>go('s-menu'),700);
+}
+function doRegistro(){
+  const n=document.getElementById('r-nombre').value.trim();
+  const d=document.getElementById('r-doc').value.trim();
+  const e=document.getElementById('r-email').value.trim();
+  const t=document.getElementById('r-tel').value.trim();
+  const p=document.getElementById('r-pass').value;
+  if(!n||!d||!e||!t||!p){showMsg('r-msg','⚠️ Completa todos los campos','err');return;}
+  if(p.length<4){showMsg('r-msg','⚠️ La contraseña debe tener al menos 4 caracteres','err');return;}
+  const users=getUsuarios();
+  if(users.find(x=>x.doc===d)){showMsg('r-msg','❌ Ese documento ya está registrado','err');return;}
+  users.push({doc:d,nombre:n,email:e,tel:t,pass:p});
+  localStorage.setItem('sv_usuarios',JSON.stringify(users));
+  showMsg('r-msg','✅ ¡Cuenta creada! Ya puedes iniciar sesión','ok');
+  setTimeout(()=>go('s-login'),1200);
+}
+function doLogout(){
+  localStorage.removeItem('sv_sesion');
+  go('s-landing');
+}
+function doRecover(){
+  const doc=document.getElementById('rec-doc').value.trim();
+  const email=document.getElementById('rec-email').value.trim();
+  if(!doc||!email){showMsg('rec-msg','⚠️ Completa los campos','err');return;}
+  const u=getUsuarios().find(x=>x.doc===doc&&x.email===email);
+  if(!u){showMsg('rec-msg','❌ No encontramos ese documento y correo','err');return;}
+  showMsg('rec-msg','✅ Código enviado a '+email.replace(/(.{3}).+(@)/,'$1***$2'),'ok');
+}
+
+// ═══ AGENDAR ═══
+document.getElementById('ag-especialidad').addEventListener('change',function(){
+  const esp=this.value;
+  const sel=document.getElementById('ag-medico');
+  sel.innerHTML='<option value="">— Seleccionar —</option>';
+  if(MEDICOS[esp]) MEDICOS[esp].forEach(m=>{const o=document.createElement('option');o.textContent=m;sel.appendChild(o);});
+});
+document.getElementById('ag-fecha').min=fmt(new Date());
+
+function confirmarCita(){
+  const esp=document.getElementById('ag-especialidad').value;
+  const ciudad=document.getElementById('ag-ciudad').value;
+  const fecha=document.getElementById('ag-fecha').value;
+  const medico=document.getElementById('ag-medico').value;
+  const hora=document.getElementById('ag-hora').value;
+  if(!esp||!ciudad||!fecha||!medico||!hora){
+    showMsg('ag-msg','⚠️ Completa todos los campos','err');return;
+  }
+  const sesion=getSesion();
+  if(!sesion){showMsg('ag-msg','❌ Debes iniciar sesión','err');return;}
+  const sedes=SEDES[ciudad]||['Sede Principal'];
+  const sede=sedes[Math.floor(Math.random()*sedes.length)];
+  const nueva={id:uid(),pacDoc:sesion.doc,especialidad:esp,medico,fecha,hora,ciudad,sede,estado:'proxima'};
+  const citas=getCitas();
+  citas.push(nueva);
+  localStorage.setItem('sv_citas',JSON.stringify(citas));
+  document.getElementById('confirm-card').innerHTML=`
+    <div class="confirm-row"><div class="confirm-icon-sm">📋</div><div class="confirm-info"><label>Especialidad</label><strong>${esp}</strong></div></div>
+    <div class="confirm-row"><div class="confirm-icon-sm">👨‍⚕️</div><div class="confirm-info"><label>Médico</label><strong>${medico}</strong></div></div>
+    <div class="confirm-row"><div class="confirm-icon-sm">📅</div><div class="confirm-info"><label>Fecha</label><strong>${fmtDisplay(fecha)}</strong></div></div>
+    <div class="confirm-row"><div class="confirm-icon-sm">🕐</div><div class="confirm-info"><label>Hora</label><strong>${hora}</strong></div></div>
+    <div class="confirm-row"><div class="confirm-icon-sm">📍</div><div class="confirm-info"><label>Sede</label><strong>${sede}</strong></div></div>
+  `;
+  go('s-confirmacion');
+}
+
+// ═══ MIS CITAS ═══
+let citaFiltro='proxima';
+function filterCitas(tipo,btn){
+  citaFiltro=tipo;
+  document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCitas(tipo);
+}
+function renderCitas(tipo){
+  const sesion=getSesion(); if(!sesion) return;
+  const citas=getCitas().filter(c=>c.pacDoc===sesion.doc&&c.estado===tipo);
+  const list=document.getElementById('citas-list');
+  if(!citas.length){
+    const labels={proxima:'próximas',cancelada:'canceladas',finalizada:'finalizadas'};
+    const icons={proxima:'📅',cancelada:'❌',finalizada:'✅'};
+    list.innerHTML=`<div class="empty-state"><div class="ei">${icons[tipo]||'📋'}</div>No hay citas ${labels[tipo]||tipo}</div>`;
+    return;
+  }
+  list.innerHTML=citas.sort((a,b)=>a.fecha>b.fecha?1:-1).map(c=>`
+    <div class="cita-item ${c.estado}" id="ci-${c.id}">
+      <div class="cita-top">
+        <div class="cita-esp">${c.especialidad}</div>
+        <span class="cita-badge ${c.estado==='proxima'?'b-prox':c.estado==='cancelada'?'b-canc':'b-fin'}">
+          ${c.estado==='proxima'?'Próxima':c.estado==='cancelada'?'Cancelada':'Finalizada'}
+        </span>
+      </div>
+      <div class="cita-meta">
+        <span>👨‍⚕️ ${c.medico}</span>
+        <span>📅 ${fmtDisplay(c.fecha)} · 🕐 ${c.hora}</span>
+        <span>📍 ${c.sede}</span>
+      </div>
+      ${c.estado==='proxima'?`<div class="cita-btns">
+        <button class="btn-sm btn-repr" onclick="openReprogramarCita('${c.id}')">🔄 Reprogramar</button>
+        <button class="btn-sm btn-canc" onclick="openCancelar('${c.id}')">✕ Cancelar</button>
+      </div>`:''}
+    </div>
+  `).join('');
+}
+
+// ═══ HISTORIAL ═══
+function renderHistorial(){
+  const sesion=getSesion(); if(!sesion) return;
+  const fin=getCitas().filter(c=>c.pacDoc===sesion.doc&&c.estado==='finalizada');
+  const el=document.getElementById('hist-list');
+  if(!fin.length){el.innerHTML=`<div class="empty-state"><div class="ei">📂</div>No hay consultas en tu historial</div>`;return;}
+  const diags=["Control de rutina sin novedades. Se recomienda seguimiento en 6 meses.",
+    "Se detectó leve inflamación. Se prescribió tratamiento por 10 días.",
+    "Resultados dentro de parámetros normales. Continuar hábitos actuales."];
+  el.innerHTML=fin.map((c,i)=>`
+    <div class="hist-item">
+      <div class="hi-top"><div class="hi-esp">${c.especialidad}</div><div class="hi-date">${fmtDisplay(c.fecha)}</div></div>
+      <div class="hi-med">👨‍⚕️ ${c.medico} · 🏙️ ${c.ciudad}</div>
+      <div class="hi-diag"><strong>Diagnóstico:</strong> ${diags[i%diags.length]}</div>
+    </div>
+  `).join('');
+}
+
+// ═══ RECORDATORIOS ═══
+function renderRecordatorios(){
+  const sesion=getSesion(); if(!sesion) return;
+  const hoy=new Date();
+  const proximas=getCitas().filter(c=>{
+    if(c.pacDoc!==sesion.doc||c.estado!=='proxima') return false;
+    const diff=(new Date(c.fecha)-hoy)/(1000*60*60*24);
+    return diff>=0&&diff<=30;
+  }).sort((a,b)=>a.fecha>b.fecha?1:-1);
+  const el=document.getElementById('notif-list');
+  if(!proximas.length){el.innerHTML=`<div class="empty-state"><div class="ei">🔔</div>No tienes citas próximas</div>`;return;}
+  el.innerHTML=proximas.map(c=>{
+    const diff=Math.round((new Date(c.fecha)-hoy)/(1000*60*60*24));
+    const es24=diff<=1;
+    return `<div class="notif-card">
+      <div class="notif-icon" style="background:${es24?'#fff0f0':'var(--green-lt)'}">${es24?'⚠️':'📅'}</div>
+      <div class="notif-content">
+        <h4>${es24?'¡Cita mañana!':'Cita próxima'} — ${c.especialidad}</h4>
+        <p>Dr/a: ${c.medico}<br>📅 ${fmtDisplay(c.fecha)} a las ${c.hora}</p>
+        <div class="notif-time">📍 ${c.sede} · ${diff===0?'Hoy':diff===1?'Mañana':'En '+diff+' días'}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══ PQRS ═══
+function selectPQRS(el,tipo){
+  document.querySelectorAll('.pqrs-type').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('pqrs-tipo').value=tipo;
+}
+function enviarPQRS(){
+  const tipo=document.getElementById('pqrs-tipo').value;
+  const asunto=document.getElementById('pqrs-asunto').value.trim();
+  const desc=document.getElementById('pqrs-desc').value.trim();
+  if(!asunto||!desc){alert('Completa todos los campos');return;}
+  const rad='SV'+Date.now().toString().slice(-8);
+  const ok=document.getElementById('pqrs-ok');
+  ok.style.display='block';
+  document.getElementById('pqrs-rad-num').textContent=`Número de radicado: ${rad} · Tipo: ${tipo}`;
+  document.getElementById('pqrs-asunto').value='';
+  document.getElementById('pqrs-desc').value='';
+}
+
+// ═══ MODAL ═══
+let modalAction=null;
+function openCancelar(citaId){
+  const c=getCitas().find(x=>x.id===citaId);
+  document.getElementById('modal-title').textContent='Cancelar cita';
+  document.getElementById('modal-body').textContent=`¿Seguro que deseas cancelar tu cita de ${c.especialidad} el ${fmtDisplay(c.fecha)}? Esta acción no se puede deshacer.`;
+  document.getElementById('modal-extra').innerHTML='';
+  document.getElementById('modal-ok-btn').textContent='Sí, cancelar';
+  document.getElementById('modal-ok-btn').style.background='var(--danger)';
+  modalAction=()=>{
+    const citas=getCitas().map(x=>x.id===citaId?{...x,estado:'cancelada'}:x);
+    localStorage.setItem('sv_citas',JSON.stringify(citas));
+    closeModalDirect(); renderCitas(citaFiltro);
+  };
+  document.getElementById('modal-bg').classList.add('open');
+}
+function openReprogramarCita(citaId){
+  const c=getCitas().find(x=>x.id===citaId);
+  document.getElementById('modal-title').textContent='Reprogramar cita';
+  document.getElementById('modal-body').textContent=`Selecciona una nueva fecha y hora para tu cita de ${c.especialidad}:`;
+  document.getElementById('modal-extra').innerHTML=`
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <input type="date" id="repr-fecha" min="${fmt(new Date())}" value="${c.fecha}" style="flex:1;padding:10px;border:2px solid var(--border);border-radius:8px;font-family:Montserrat,sans-serif"/>
+      <select id="repr-hora" style="flex:1;padding:10px;border:2px solid var(--border);border-radius:8px;font-family:Montserrat,sans-serif">
+        ${['07:00 AM','08:00 AM','09:00 AM','09:30 AM','10:00 AM','11:00 AM','02:00 PM','03:00 PM','04:00 PM'].map(h=>`<option${h===c.hora?' selected':''}>${h}</option>`).join('')}
+      </select>
+    </div>`;
+  document.getElementById('modal-ok-btn').textContent='Reprogramar';
+  document.getElementById('modal-ok-btn').style.background='var(--blue)';
+  modalAction=()=>{
+    const nf=document.getElementById('repr-fecha').value;
+    const nh=document.getElementById('repr-hora').value;
+    const citas=getCitas().map(x=>x.id===citaId?{...x,fecha:nf,hora:nh}:x);
+    localStorage.setItem('sv_citas',JSON.stringify(citas));
+    closeModalDirect(); renderCitas(citaFiltro);
+  };
+  document.getElementById('modal-bg').classList.add('open');
+}
+function openReprogramar(){
+  const sesion=getSesion();
+  const prox=getCitas().filter(c=>c.pacDoc===sesion?.doc&&c.estado==='proxima');
+  if(!prox.length){alert('No tienes citas próximas para reprogramar');return;}
+  openReprogramarCita(prox[0].id);
+}
+document.getElementById('modal-ok-btn').addEventListener('click',()=>{if(modalAction) modalAction();});
+function closeModal(e){if(e.target===document.getElementById('modal-bg')) closeModalDirect();}
+function closeModalDirect(){document.getElementById('modal-bg').classList.remove('open');}
+</script>
+</body>
+</html>
